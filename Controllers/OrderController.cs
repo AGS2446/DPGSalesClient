@@ -13,6 +13,9 @@ using ActivityProxy;
 using Microsoft.Extensions.Options;
 using AuthorizationProxy;
 using Microsoft.Extensions.Configuration;
+using System.IO;
+using DPGSalesClient.CommonLibrary.Exceptions;
+
 namespace DPGSalesClient.Controllers
 {
     public class OrderController : Controller
@@ -91,6 +94,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name}  - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -125,6 +131,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name}  - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View("Index", objData);
@@ -152,8 +161,25 @@ namespace DPGSalesClient.Controllers
         {
             try
             {
+                var allowedExtensions = new[]
+{
+    ".pdf", ".xlsx", ".txt", ".ppt", ".png", ".jpg", ".jpeg", ".docx", ".doc", ".xls", ".zip"
+};
                 var jsObject = Newtonsoft.Json.JsonConvert.DeserializeObject<UploadFile>(objInput.PendingUploadFiles);
+                foreach (var file in jsObject.Files)
+                {
+                    if (string.IsNullOrWhiteSpace(file.Name))
+                        continue;
 
+                    string ext = Path.GetExtension(file.Name).ToLower();
+
+                    if (!allowedExtensions.Contains(ext))
+                    {
+                        TempData.SetObjectAsJson("PopupViewModel", SalesStaticMethods.CreatePopupModel("Enquiry", $"File type not allowed: {file.Name}"));
+
+                        return RedirectToAction("Attachments", new { enqId = objInput.ActivityId });
+                    }
+                }
                 if (_serAttachment.VarifyJsonFileObject(jsObject))
                 {
                     var lsFilesUploaded = await _serAttachment.UploadAttachments("ORDER", objInput.ActivityId, jsObject);
@@ -178,6 +204,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View(objInput);
@@ -260,6 +289,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name}  - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -535,6 +567,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name}  - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View();
@@ -590,13 +625,19 @@ namespace DPGSalesClient.Controllers
 
                                 objEditOrder.BusinessSegmentID = objInput.BusinessSegment.Split('#')[1];
                                 objEditOrder.BusinessSegment = objInput.BusinessSegment.Split('#')[0];
-                                //objEditOrder.Classification1 = objInput.Classification1;
+                                if (!objInput.isDirect)
+                                {
+                                    objEditOrder.Classification1 = objInput.Classification1;
+                                    objEditOrder.Classification3 = objInput.Classification3.Split('#')[0];
+                                    objEditOrder.Classification3ID = objInput.Classification3.Split('#')[1];
+                                    objEditOrder.Consultant = objInput.Consultant;
+                                    objEditOrder.Architect = objInput.Architect;
+
+                                }
+                               
                                 objEditOrder.Classification2 = objInput.Classification2;
-                               // objEditOrder.Classification3 = objInput.Classification3.Split('#')[0];
-                              //  objEditOrder.Classification3ID = objInput.Classification3.Split('#')[1];
                                 objEditOrder.Classification4 = objInput.Classification4;
-                                objEditOrder.Consultant = objInput.Consultant;
-                                objEditOrder.Architect = objInput.Architect;
+                               
                                 objEditOrder.ProjectName = objInput.ProjectName;
 
                                 objEditOrder.DocumentCreatedDate = SalesStaticMethods.ConvertDate(objInput.DocumentCreatedDate);
@@ -679,6 +720,9 @@ namespace DPGSalesClient.Controllers
                             }
                             catch (Exception ex)
                             {
+                                var fullError = ex.ToString();
+                                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name}  - {ex.Message} - {ex.InnerException} - {fullError}";
+                                GenericExceptionHandler.ErrorLogWrite(logMessage);
                             }
 
 
@@ -718,6 +762,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} -{"Last"} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return RedirectToAction("Details", new { ordId = objInput.OrderID, status = "OPEN" });
@@ -746,6 +793,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name}  - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
             return Json(null);
 
@@ -791,6 +841,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name}  - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
             return Json(null);
         }
@@ -837,6 +890,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View(newOrderProduct);
@@ -919,6 +975,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View(objInput);
@@ -950,6 +1009,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -1023,6 +1085,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -1066,6 +1131,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -1122,7 +1190,9 @@ namespace DPGSalesClient.Controllers
             }
             catch (Exception ex)
             {
-
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
             return Json(null);
         }
@@ -1147,6 +1217,9 @@ namespace DPGSalesClient.Controllers
             }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return Json(null);
@@ -1172,6 +1245,9 @@ namespace DPGSalesClient.Controllers
             }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return Json(null);
@@ -1201,6 +1277,9 @@ namespace DPGSalesClient.Controllers
             }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
             return Json(null);
         }
@@ -1233,9 +1312,11 @@ namespace DPGSalesClient.Controllers
 
             }
             catch (TimeoutException tex) { }
-            catch (Exception)
+            catch (Exception ex)
             {
-
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
 
             }
             return View(objConPlan);
@@ -1251,6 +1332,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View(objContPlan);
@@ -1277,6 +1361,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View(objInput);
@@ -1292,6 +1379,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View(objAct);
@@ -1323,6 +1413,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -1344,6 +1437,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -1396,7 +1492,9 @@ namespace DPGSalesClient.Controllers
             }
             catch (Exception ex)
             {
-
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
             return RedirectToAction("ActivityAttachments", new { activityId = activityId, ordId = ordId, custname = custname });
         }
@@ -1411,6 +1509,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View(detailsObject);
@@ -1426,6 +1527,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -1441,6 +1545,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return Json(new JsonResultObject { Status = blRes });

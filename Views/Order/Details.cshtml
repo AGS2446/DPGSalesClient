@@ -12,6 +12,7 @@
 <section class="content" >
 
     <input type="hidden" asp-for="@Model.OrderID" />
+    <input type="hidden" asp-for="@Model.isDirect" />
     <div class="box box-primary" style="padding-right:50px">
         <div class="box-header with-border">
             <h3 class="box-title">Location Info</h3>
@@ -125,7 +126,7 @@
                 </div>
 
                 <div class="col-md-3 details">
-                    <label class="hdr">PO No</label><br />
+                    <label class="hdr">PO No / LOI Ref No</label><br />
                     <label class="val">@Model.PONo</label>
                 </div>
 
@@ -161,6 +162,8 @@
                     <label class="hdr">Comp. Name</label><br />
                     <label class="val">@Model.CompName</label>
                 </div>
+                @if (Model.isDirect)
+                {               
                 <div class="col-md-3 details">
                     <label class="hdr">Architect</label><br />
                     <label class="val">@Model.Architect</label>
@@ -169,6 +172,7 @@
                     <label class="hdr">Consultant</label><br />
                     <label class="val">@Model.Consultant</label>
                 </div>
+                }
             </div>
             
             <div class="row p-t-15">
@@ -190,26 +194,28 @@
                 </div>              
             </div>
             <div class="row p-t-15">
-                <div class="col-md-3 details">
-                    <label class="hdr">Classification 1</label><br />
-                    <label class="val">@Model.Classification1</label>
-                </div>
-
+                @if (Model.isDirect)
+                {
+                    <div class="col-md-3 details">
+                        <label class="hdr">Classification 1</label><br />
+                        <label class="val">@Model.Classification1</label>
+                    </div>
+                }
                 <div class="col-md-3 details">
                     <label class="hdr">Classification 2 </label><br />
                     <label class="val">@Model.Classification2</label>
                 </div>
-                <div class="col-md-3 details ">
-                    <label class="hdr">Classification 3</label><br />
-                    <label class="val">@Model.Classification3</label>
-                </div>
+                @if (Model.isDirect)
+                {<div class="col-md-3 details ">
+                        <label class="hdr">Classification 3</label><br />
+                        <label class="val">@Model.Classification3</label>
+                    </div>}
                 <div class="col-md-3 details">
                     <label class="hdr">Classification 4 </label><br />
                     <label class="val">@Model.Classification4</label>
                 </div>
-            </div> 
-            <div class="row p-t-15">
-               
+
+
                 <div class="col-md-3 details">
                     <label class="hdr">Quote ID </label><br />
                     <label class="val">@Model.QuoteID</label>
@@ -218,20 +224,15 @@
                     <label class="hdr">Enquiry ID </label><br />
                     <label class="val">@Model.EnquiryID</label>
                 </div>
-                <div class="col-md-3 details">
-                    <label class="hdr">Lead ID </label><br />
-                                                       <label class="val">
-                                                           @if (Model.isDirect)
-                                                           {
-                                                               @Model.LeadID
-                                                           }
-                                                           else
-                                                           {
-                                                               <input type="hidden" asp-for="@Model.LeadID" />
-                                                           }
-
-                                                       </label>
-                </div>
+                @if (Model.isDirect)
+                {<div class="col-md-3 details">
+                        <label class="hdr">Lead ID </label><br />
+                        <label class="val">@Model.LeadID </label>
+                    </div>}
+                else
+                {
+                    <input type="hidden" asp-for="@Model.LeadID" />
+                }
                 <div class="col-md-3 details">
 
                 </div>

@@ -288,14 +288,28 @@
                                 </div>
                             </div>
                             <div class="row">
-                                
+                                @if (!Model.isDirect)
+                                {
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Classification 1</label>
+                                            <select class="form-control select2" style="width: 100%;" asp-for="@Model.Classification1" asp-items="@(new SelectList(Model?.Classification1List,"Value","Text"))"></select>
+                                        </div>
+                                    </div>}
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Classification 2</label>
                                         <select class="form-control select2" style="width: 100%;" asp-for="@Model.Classification2" asp-items="@(new SelectList(Model?.Classification2List,"Value","Text"))"></select>
                                     </div>
                                 </div>
-                            
+                                @if (!Model.isDirect)
+                                {<div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Classification 3</label>
+                                            <select class="form-control select2" style="width: 100%;" asp-for="@Model.Classification3" asp-items="@(new SelectList(Model?.Classification3List,"Value","Text"))"></select>
+                                        </div>
+                                    </div>}
+
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Classification 4<span class="text-red">*</span></label>
@@ -317,7 +331,9 @@
                                     </div>
                                 </div>
                             </div>
-                            @*<div class="row">
+                            @if (!Model.isDirect)
+                            {                            
+                            <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Architect</label>
@@ -330,7 +346,8 @@
                                         <input type="text" class="form-control" asp-for="@Model.Consultant">
                                     </div>
                                 </div>
-                            </div>*@
+                            </div>
+                            }
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -400,12 +417,16 @@
                             <input type="text" class="form-control" id="txtContractValue">
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label>Remarks <span class="text-red">*</span></label>
-                            <textarea type="text" class="form-control" id="txtContracttext" required></textarea>
+                    @if (Model.isDirect)
+                    {
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Remarks <span class="text-red">*</span></label>
+                                <textarea type="text" class="form-control" id="txtContracttext" required></textarea>
+                            </div>
                         </div>
-                    </div>
+
+                    }
                 </div>
                 <div class="modal-footer" style="text-align:center">
                     <button type="button" id="btnContractValueSave" style="width:80px" class="btn btn-primary">Save</button>

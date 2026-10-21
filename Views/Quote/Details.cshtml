@@ -133,7 +133,14 @@
                 </div>
                 <div class="col-md-3 details">
                     <label class="hdr">Contract Value(In Lakhs) </label><br />
-                    <label class="val">@Model.ContractValue_IN_LAKHS <a id="version" style="border: 1px solid; margin-left: 50px; padding: 4px; font-size: 13px; border-radius: 16px;"><i class="fa fa-info" aria-hidden="true"></i></a></label>
+                    <label class="val">@Model.ContractValue_IN_LAKHS
+                    @if (!Model.isDirect)
+                    {
+                        <a id="version" style="border: 1px solid; margin-left: 50px; padding: 4px; font-size: 13px; border-radius: 16px;"><i class="fa fa-info" aria-hidden="true"></i></a>
+                    }
+                    
+                    
+                    </label>
                 </div>
 
                 <div class="col-md-3 details">
@@ -151,14 +158,15 @@
             </div>
 
             <div class="row p-t-15">
-                @*<div class="col-md-3 details">
-                    <label class="hdr">Architect</label><br />
-                    <label class="val">@Model.Architect</label>
-                </div>
-                <div class="col-md-3 details">
-                    <label class="hdr">Consultant</label><br />
-                    <label class="val">@Model.Consultant</label>
-                </div>*@
+                @if (Model.isDirect)
+                {<div class="col-md-3 details">
+                        <label class="hdr">Architect</label><br />
+                        <label class="val">@Model.Architect</label>
+                    </div>
+                    <div class="col-md-3 details">
+                        <label class="hdr">Consultant</label><br />
+                        <label class="val">@Model.Consultant</label>
+                    </div>}
                 <div class="col-md-3 details ">
                     <label class="hdr">Offer Date</label><br />
                     <label class="val">@String.Format("{0:dd/MM/yyyy}", Model.QuoteOfferDate)</label>
@@ -188,19 +196,21 @@
                 </div>
             </div>
             <div class="row p-t-15">
-                @*<div class="col-md-3 details">
-            <label class="hdr">Classification 1</label><br />
-            <label class="val">@Model.Classification1</label>
-        </div>*@
+                @if (Model.isDirect)
+                {<div class="col-md-3 details">
+                        <label class="hdr">Classification 1</label><br />
+                        <label class="val">@Model.Classification1</label>
+                    </div>}
 
                 <div class="col-md-3 details">
                     <label class="hdr">Classification 2 </label><br />
                     <label class="val">@Model.Classification2</label>
                 </div>
-                @*<div class="col-md-3 details ">
-            <label class="hdr">Classification 3</label><br />
-            <label class="val">@Model.Classification3</label>
-        </div>*@
+                @if (Model.isDirect)
+                {<div class="col-md-3 details ">
+                        <label class="hdr">Classification 3</label><br />
+                        <label class="val">@Model.Classification3</label>
+                    </div>}
                 <div class="col-md-3 details">
                     <label class="hdr">Classification 4 </label><br />
                     <label class="val">@Model.Classification4</label>
@@ -213,24 +223,20 @@
                     <label class="hdr">Quote ID </label><br />
                     <label class="val">@Model.QuoteID</label>
                 </div>
-            </div>
-            @*<div class="row p-t-15">
-                <div class="col-md-3 details">
-                    <label class="hdr">Lead ID </label><br />
-                    <label class="val">
-                        @if (Model.isDirect)
-                        {
-                            @Model.LeadID
-                        }
-                        else
-                        {
-                            <input type="hidden" asp-for="@Model.LeadID" />
-                        }
+                @if (Model.isDirect)
+                {<div class="col-md-3 details">
+                        <label class="hdr">Lead ID </label><br />
+                        <label class="val"> @Model.LeadID   </label>
+                    </div>
 
-                    </label>
-                </div>
-                
-            </div>*@
+                }
+                else
+                {
+                    <input type="hidden" asp-for="@Model.LeadID" />
+                }
+
+            </div>
+           
         </div>
     </div>
 
@@ -367,8 +373,8 @@
     <div class="modal fade" id="statusRemarksModal" tabindex="-1" role="dialog" aria-labelledby="statusRemarksModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="remarksModalLabel">Remarks</h5>
+                <div class="modal-header" style="background-color:#1366a8">
+                    <h5 class="modal-title" id="remarksModalLabel" style="font-weight: bold;width: 80%;float: left;color:white">Remarks</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -427,7 +433,7 @@
                                 <td>Version - @(i+1)</td>
                                 <td>@Model.Versions[i].OldContractValue</td>
                                 <td>@Model.Versions[i].CreatedBy</td>
-                                <td>@Model.Versions[i].CreatedDate?.ToString("dd-MM-yyyy")</td>
+                                <td>@Model.Versions[i].CreatedDate?.ToString("dd-MM-yyyy HH:mm:ss")</td>
                                 <td>@Model.Versions[i].Remarks</td>
                             </tr>
                                 }

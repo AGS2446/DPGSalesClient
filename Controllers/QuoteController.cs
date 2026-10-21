@@ -65,7 +65,7 @@ namespace DPGSalesClient.Controllers
 
         /******************************************************************
          * ****************** Quote **********************************
-         ******************************************************************/                                                                                                                                                                             
+         ******************************************************************/
 
         #region Quote
         public async Task<IActionResult> Index()
@@ -76,9 +76,9 @@ namespace DPGSalesClient.Controllers
             {
                 if (HttpContext.Session.CheckSession("NavigationList"))
                 {
-                    AGS_LoginUserInfo logInfo = HttpContext.Session.GetObjectFromJson<AGS_LoginUserInfo>( "LoginUserInfo" );
-                    HttpContext.Session.SetString( "UserRoleId", logInfo.RoleInfo[ 0 ].RoleID );
-                    ViewBag.RoleId = logInfo.RoleInfo[ 0 ].RoleID;
+                    AGS_LoginUserInfo logInfo = HttpContext.Session.GetObjectFromJson<AGS_LoginUserInfo>("LoginUserInfo");
+                    HttpContext.Session.SetString("UserRoleId", logInfo.RoleInfo[0].RoleID);
+                    ViewBag.RoleId = logInfo.RoleInfo[0].RoleID;
                     var lsQuote = await _serQuote.RetriveQuotes("", "", 0, "", 0);
                     if (lsQuote != null)
                     {
@@ -94,6 +94,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -108,7 +111,7 @@ namespace DPGSalesClient.Controllers
             {
                 objData.SearchKey = strKey.Trim();
                 var lsData = await _serQuote.SearchQuotes(strKey.Trim());
-                ViewBag.RoleId = HttpContext.Session.GetString( "UserRoleId" );
+                ViewBag.RoleId = HttpContext.Session.GetString("UserRoleId");
                 if (lsData != null && lsData.Count > 0)
                 {
                     objData.QuoteList = lsData.Select(y => new QuoteViewModel.QuoteViewItemModel { QuoteID = y.CRMQuotationID, EnquiryID = y.CRMOppotunityID, BusineeSegment = y.BusinessSegment, CustomerName = y.AccountName, Status = y.Status, CreatedOn = y.CreatedOn, LeadID = y.CRMLeadID, Division = y.DivisionName, Branch = y.BranchName, Probablity = y.Probability, ContractValue = y.ContractValue }).ToList();
@@ -129,6 +132,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View("Index", objData);
@@ -146,6 +152,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -160,7 +169,7 @@ namespace DPGSalesClient.Controllers
             {
                 var allowedExtensions = new[]
 {
-    ".pdf", ".xlsx", ".txt", ".ppt", ".png", ".jpg", ".jpeg", ".docx", ".doc", ".xls"
+  ".pdf", ".xlsx", ".txt", ".ppt", ".png", ".jpg", ".jpeg", ".docx", ".doc", ".xls"
 };
                 var jsObject = Newtonsoft.Json.JsonConvert.DeserializeObject<UploadFile>(objInput.PendingUploadFiles);
                 foreach (var file in jsObject.Files)
@@ -232,6 +241,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -261,7 +273,7 @@ namespace DPGSalesClient.Controllers
             try
             {
                 var lsFiles = await _serAttachment.GetAttachments("QUOTATION", qteId);
-                ViewBag.RoleId = HttpContext.Session.GetString( "UserRoleId" );
+                ViewBag.RoleId = HttpContext.Session.GetString("UserRoleId");
                 var quoteDetails = await _serQuote.RetriveQuote(qteId);
                 if (quoteDetails != null)
                 {
@@ -269,7 +281,7 @@ namespace DPGSalesClient.Controllers
                     {
                         QuoteID = quoteDetails.CRMQuotationID,
                         EnquiryID = quoteDetails.CRMOppotunityID,
-                        //LeadID = quoteDetails.CRMLeadID,
+                        LeadID = quoteDetails.CRMLeadID,
                         Status = quoteDetails.Status,
                         Division = quoteDetails.DivisionName,
                         Region = quoteDetails.RegionName,
@@ -287,8 +299,8 @@ namespace DPGSalesClient.Controllers
                         BusinessSegment = quoteDetails.BusinessSegment,
                         ProdcutRequired = quoteDetails.ProductRequired,
                         ProjectName = quoteDetails.ProjectName,
-                        //Architect = quoteDetails.Architect,
-                        //Consultant = quoteDetails.Consultant,
+                        Architect = quoteDetails.Architect,
+                        Consultant = quoteDetails.Consultant,
                         ContractValue_IN_LAKHS = quoteDetails.ContractValue,
                         Probability = quoteDetails.Probability,
                         QuoteAssignTo = quoteDetails.Username,
@@ -312,9 +324,9 @@ namespace DPGSalesClient.Controllers
         NewContractValue = x.NewContractValue,
         CreatedBy = x.CreatedBy,
         CreatedDate = x.CreatedDate,
-        Remarks=x.Remarks
+        Remarks = x.Remarks
     }).ToList() ?? new List<DPGSalesClient.Models.AGS_VersionHistory>()
-                };
+                    };
                 }
 
 
@@ -322,6 +334,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
             HttpContext.Session.SetString("ConvertOrderInfo", "");
             HttpContext.Session.SetString("QuoteNew", "");
@@ -397,7 +412,7 @@ namespace DPGSalesClient.Controllers
                     {
                         objNew.QuoteID = qteEdit.CRMQuotationID;
                         objNew.EnquiryID = qteEdit.CRMOppotunityID;
-                        //objNew.LeadID = qteEdit.CRMLeadID;
+                        objNew.LeadID = qteEdit.CRMLeadID;
                         objNew.Division = qteEdit.DivisionName + "#" + qteEdit.Division;
                         HttpContext.Session.SetObjectAsJson("quoteDivision", objNew.Division);
                         objNew.Region = qteEdit.RegionName + "#" + qteEdit.Region;
@@ -420,8 +435,7 @@ namespace DPGSalesClient.Controllers
                         objNew.ProjectName = qteEdit.ProjectName;
                         objNew.Currency = qteEdit.Currency;
                         objNew.CurrencyValue = qteEdit.CurrencyValue;
-                        //objNew.Architect = qteEdit.Architect;
-                        //objNew.Consultant = qteEdit.Consultant;
+
                         objNew.QuoteDescription = qteEdit.Description;
                         //  objNew.DocumentCreatedDate = qteEdit.DocumentCreatedDate.HasValue ? qteEdit.DocumentCreatedDate.Value.ToString("dd/MM/yyyy") : "";
                         objNew.QuoteMaturityDate = qteEdit.QuoteMaturityDate.HasValue ? qteEdit.QuoteMaturityDate.Value.ToString("dd/MM/yyyy") : "";
@@ -432,9 +446,15 @@ namespace DPGSalesClient.Controllers
                         objNew.BusinessSegment = qteEdit.BusinessSegment + "#" + qteEdit.BusinessSegmentID;
                         objNew.ProdcutRequired = qteEdit.ProductRequired;
                         objNew.SourceType = qteEdit.SourceType;
-                        //objNew.Classification1 = qteEdit.Classification1;
+                        if (!objNew.isDirect)
+                        {
+                            objNew.Classification1 = qteEdit.Classification1;
+                            objNew.Classification3 = qteEdit.Classification3 + "#" + qteEdit.Classification3ID;
+                            objNew.Architect = qteEdit.Architect;
+                            objNew.Consultant = qteEdit.Consultant;
+                        }
+
                         objNew.Classification2 = qteEdit.Classification2;
-                        //objNew.Classification3 = qteEdit.Classification3 + "#" + qteEdit.Classification3ID;
                         objNew.Classification4 = qteEdit.Classification4;
                         objNew.QuoteAssignTo = qteEdit.Username + "#" + qteEdit.UserID;
 
@@ -545,9 +565,9 @@ namespace DPGSalesClient.Controllers
                             objNew.ProdcutRequiredList = SalesStaticMethods.GetSelectlistItemsByName("PRODUCTREQUIRED", lsEntity, "P");
                             objNew.ProbabilityList = SalesStaticMethods.GetSelectlistItemsByName("PROBABILITY", lsEntity, "P");
                             objNew.CurrencyList = SalesStaticMethods.GetSelectlistItemsByName("CURRENCY", lsEntity, "P");
-                            //objNew.Classification1List = SalesStaticMethods.GetSelectlistItemsByName("CLASSIFICATION1", lsEntity, "P");
+                            objNew.Classification1List = SalesStaticMethods.GetSelectlistItemsByName("CLASSIFICATION1", lsEntity, "P");
                             objNew.Classification2List = SalesStaticMethods.GetSelectlistItemsByName("CLASSIFICATION2", lsEntity, "P");
-                            //objNew.Classification3List = SalesStaticMethods.GetSelectlistItemsByName("CLASSIFICATION3", lsEntity, "B");
+                            objNew.Classification3List = SalesStaticMethods.GetSelectlistItemsByName("CLASSIFICATION3", lsEntity, "B");
                             objNew.Classification4List = SalesStaticMethods.GetSelectlistItemsByName("CLASSIFICATION4", lsEntity, "P");
                             objNew.SourceTypeList = SalesStaticMethods.GetSelectlistItemsByName("SOURCETYPE", lsEntity, "P");
 
@@ -590,6 +610,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View();
@@ -597,6 +620,7 @@ namespace DPGSalesClient.Controllers
         [HttpPost]
         public async Task<IActionResult> Edit(QuoteNewModel objInput)
         {
+            var test = 1;
             try
             {
                 var objNewQte = HttpContext.Session.GetObjectFromJson<QuoteNewModel>("QuoteNew");
@@ -607,8 +631,8 @@ namespace DPGSalesClient.Controllers
                         AGS_Quotation objEditQuote = new AGS_Quotation();
                         objEditQuote.CRMQuotationID = objNewQte.QuoteID;
                         objEditQuote.CRMOppotunityID = objNewQte.EnquiryID;
-                        //objEditQuote.CRMLeadID = objNewQte.LeadID;
-
+                        objEditQuote.CRMLeadID = objNewQte.LeadID;
+                        test = 2;
                         objEditQuote.Division = objInput.Division.Split('#')[1];
                         objEditQuote.DivisionName = objInput.Division.Split('#')[0];
                         objEditQuote.Region = objInput.Region.Split('#')[1];
@@ -618,7 +642,7 @@ namespace DPGSalesClient.Controllers
                         objEditQuote.SalesOffice = objInput.SalesOffice;
                         objEditQuote.PlantID = objInput.Plant.Split('#')[1];
                         objEditQuote.PlantName = objInput.Plant.Split('#')[0];
-
+                        test = 3;
 
                         objEditQuote.AccountID = objInput.CustomerCode;
                         objEditQuote.AccountName = objInput.CustomerName;
@@ -628,7 +652,7 @@ namespace DPGSalesClient.Controllers
                         objEditQuote.Pincode = objInput.Pincode;
                         objEditQuote.ContactName = objInput.ContactPerson;
                         objEditQuote.Address1 = objInput.CustomerAddress;
-
+                        test = 4;
                         objEditQuote.CustomerSegment = objInput.CustomerSegment.Split('#')[0];
                         objEditQuote.CustomerSegmentID = objInput.CustomerSegment.Split('#')[1];
                         objEditQuote.SubSegment = objInput.CustomerSubSegment.Split('#')[0];
@@ -636,18 +660,25 @@ namespace DPGSalesClient.Controllers
                         objEditQuote.CustomerType = objInput.CustomerType.Split('#')[0];
                         objEditQuote.CustomerClassification = objInput.CustomerClassification.Split('#')[0];
                         objEditQuote.CustomerClassificationId = objInput.CustomerClassification.Split('#')[1];
-
+                        test = 5;
                         objEditQuote.BusinessSegmentID = objInput.BusinessSegment.Split('#')[1];
                         objEditQuote.BusinessSegment = objInput.BusinessSegment.Split('#')[0];
-                        //objEditQuote.Classification1 = objInput.Classification1;
+                        if (!objInput.isDirect)
+                        {
+                            test = 15;
+                            objEditQuote.Classification1 = objInput.Classification1;
+                            objEditQuote.Classification3 = objInput.Classification3.Split('#')[0];
+                            objEditQuote.Classification3ID = objInput.Classification3.Split('#')[1];
+                            objEditQuote.Architect = objInput.Architect;
+                            objEditQuote.Consultant = objInput.Consultant;
+                        }
+
                         objEditQuote.Classification2 = objInput.Classification2;
-                        //objEditQuote.Classification3 = objInput.Classification3.Split('#')[0];
-                       // objEditQuote.Classification3ID = objInput.Classification3.Split('#')[1];
+                        test = 6;
                         objEditQuote.Classification4 = objInput.Classification4;
                         objEditQuote.UserID = objInput.QuoteAssignTo.Split('#')[1];
                         objEditQuote.Username = objInput.QuoteAssignTo.Split('#')[0];
-                        //objEditQuote.Architect = objInput.Architect;
-                        //objEditQuote.Consultant = objInput.Consultant;
+
                         objEditQuote.SourceType = objInput.SourceType;
                         objEditQuote.ProjectName = objInput.ProjectName;
                         objEditQuote.ProductRequired = objInput.ProdcutRequired;
@@ -655,14 +686,20 @@ namespace DPGSalesClient.Controllers
                         objEditQuote.Probability = objInput.Probability;
                         objEditQuote.Currency = objInput.Currency;
                         objEditQuote.CurrencyValue = objInput.CurrencyValue;
-
+                        test = 7;
                         //Enquiry details
-                      //  objEditQuote.QuoteMaturityDate = SalesStaticMethods.ConvertDate(objInput.QuoteMaturityDate);
-                        objEditQuote.QuoteMaturityDate = string.IsNullOrWhiteSpace(objInput.QuoteMaturityDate) ? (DateTime?)null : Convert.ToDateTime(objInput.QuoteMaturityDate);
+                          objEditQuote.QuoteMaturityDate = SalesStaticMethods.ConvertDate(objInput.QuoteMaturityDate);
+                        //- objEditQuote.QuoteMaturityDate = string.IsNullOrWhiteSpace(objInput.QuoteMaturityDate) ? (DateTime?)null : Convert.ToDateTime(objInput.QuoteMaturityDate);
                         // objEditQuote.QuoteValidityDate = SalesStaticMethods.ConvertDate(objInput.QuoteValidityDate);
+                       // objEditQuote.QuoteMaturityDate = ConvertDate(objInput.QuoteMaturityDate); 
+                        test = 8;
+                       // objEditQuote.OfferDate = ConvertDate(objInput.QuoteOfferDate);
+                      
                         // objEditQuote.DocumentCreatedDate = SalesStaticMethods.ConvertDate(objInput.DocumentCreatedDate);
-                        objEditQuote.OfferDate = string.IsNullOrWhiteSpace(objInput.QuoteOfferDate) ? (DateTime?)null : Convert.ToDateTime(objInput.QuoteOfferDate);
-                        //objEditQuote.OfferDate = SalesStaticMethods.ConvertDate(objInput.QuoteOfferDate);
+                       //- objEditQuote.OfferDate = string.IsNullOrWhiteSpace(objInput.QuoteOfferDate) ? (DateTime?)null : Convert.ToDateTime(objInput.QuoteOfferDate);
+                       objEditQuote.OfferDate = SalesStaticMethods.ConvertDate(objInput.QuoteOfferDate);
+                        test = 9;
+                        
                         objEditQuote.Tonnage = objInput.Tonnage.Value;
                         objEditQuote.TotalValue = objInput.TotalValue;
                         objEditQuote.Description = objInput.QuoteDescription;
@@ -671,6 +708,7 @@ namespace DPGSalesClient.Controllers
                         objEditQuote.QuoteProducts = new List<AGS_QuoteProduct>();
                         if (objNewQte.QuoteProducts.Count > 0)
                         {
+                            test = 10;
                             var lsProducts = objNewQte.QuoteProducts.Select(x => new AGS_QuoteProduct
                             {
                                 MaterialGroup = x.BusinessSegment,
@@ -688,6 +726,7 @@ namespace DPGSalesClient.Controllers
 
                         if (objEditQuote.QuoteProducts.Count > 0)
                         {
+                            test = 11;
                             var blRes = await _serQuote.UpdateQuote(objNewQte.QuoteID, objEditQuote);
                             if (blRes)
                             {
@@ -702,7 +741,7 @@ namespace DPGSalesClient.Controllers
                     }
                     else
                     {
-
+                        test = 116;
                         objInput.DivisionList = objNewQte.DivisionList;
                         objInput.RegionList = objNewQte.RegionList;
                         objInput.BranchList = objNewQte.BranchList;
@@ -731,14 +770,22 @@ namespace DPGSalesClient.Controllers
                     }
                 }
             }
-            catch (TimeoutException tex) { }
+            catch (TimeoutException tex)
+            {
+                var fullError = "First - "+ tex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {test} - {tex.Message} - {tex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
+            }
             catch (Exception ex)
             {
+                var fullError = "First - "+ ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {test} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
 
-            return View(objInput);
+            return RedirectToAction("Edit", new { qteId = objInput.QuoteID, stBack = "BACK" });
         }
         public async Task<IActionResult> NavigateEnquiryItems(QuoteNewModel objInput)
         {
@@ -781,6 +828,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return Json(null);
@@ -804,6 +854,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -933,7 +986,7 @@ namespace DPGSalesClient.Controllers
                         editQuoteProduct.ProductList = new SelectList(lsSelect, "Value", "Text");
 
                         editQuoteProduct.ProductSeg = editQuoteProduct.ProductSeg + "#" + editQuoteProduct.ProductSegID;
-                       
+
                     }
                     editQuoteProduct.Division = HttpContext.Session.GetObjectFromJson<string>("quoteDivision");
                 }
@@ -941,6 +994,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View(editQuoteProduct);
@@ -1009,6 +1065,7 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+
             }
 
             return View(objInput);
@@ -1084,7 +1141,9 @@ namespace DPGSalesClient.Controllers
                         strStatus = "Open";
                         break;
                 }
-
+                _logger.LogInformation($"Log From Ilogger.");
+                var logMessage = $"AGS_Quotation ID : {qteId} \n aGS_Quotation Action : {strAction}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
                 var blRes = await _serQuote.UpdateQuote(qteId, new AGS_Quotation { Status = strStatus });
                 if (blRes)
                 {
@@ -1099,6 +1158,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return Json(null);
@@ -1106,7 +1168,7 @@ namespace DPGSalesClient.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> UpdateQuotationByStatusRemarks(string qteId, string strAction,string strRemarks, string strDate)
+        public async Task<IActionResult> UpdateQuotationByStatusRemarks(string qteId, string strAction, string strRemarks, string strDate)
         {
             try
             {
@@ -1124,23 +1186,53 @@ namespace DPGSalesClient.Controllers
                     case "BUDGETARY":
                         strStatus = "BUDGETARY";
                         break;
-                        
+
                 }
 
-                AGS_Quotation aGS_Quotation = new AGS_Quotation(); 
+                AGS_Quotation aGS_Quotation = new AGS_Quotation();
                 aGS_Quotation.Status = strStatus;
                 aGS_Quotation.Remarks = strRemarks;
-				try { aGS_Quotation.OfferDate = SalesStaticMethods.ConvertDate( strDate ); }
-                
-                
-                catch(Exception ex)
-				{
+                _logger.LogInformation($"AGS_Quotation Status : {strStatus} \n aGS_Quotation Remarks : {strRemarks} \n Inner Ex");
+                var logMessage = $"nReceived Status : {strStatus} \nReceived Remarks : {strRemarks} \nReceived strDate : {strDate}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
+                try 
+                { 
+                    //aGS_Quotation.OfferDate = SalesStaticMethods.ConvertDate(strDate);
+                    aGS_Quotation.OfferDate = string.IsNullOrWhiteSpace(strDate) ? (DateTime?)null :
+                                DateTime.ParseExact(
+                                    strDate.Trim(),
+                                    new string[] {
+            "dd-MM-yyyy",
+            "dd/MM/yyyy",
+            "d/M/yyyy",
+            "d-M-yyyy",
+            "MM/dd/yyyy",
+            "M/d/yyyy",
+            "yyyy-MM-dd",
+            "yyyy-M-d",
+            "dd-MM-yyyy HH:mm:ss",
+            "dd/MM/yyyy HH:mm:ss",
+            "d/M/yyyy HH:mm:ss"
+                                    },
+                                    System.Globalization.CultureInfo.InvariantCulture,
+                                    System.Globalization.DateTimeStyles.None
+                                );
+                    _logger.LogInformation($"aGS_Quotation : {aGS_Quotation.OfferDate}");
+                    GenericExceptionHandler.ErrorLogWrite($"After Convertion Date Format : {aGS_Quotation.OfferDate}");
+
+                }
+                catch (Exception ex)
+                {
+                    var fullError = ex.ToString();
+                    var Message = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                    GenericExceptionHandler.ErrorLogWrite(Message);
                     aGS_Quotation.OfferDate = DateTime.Now;
 
                 }
 
 
-                 var blRes = await _serQuote.UpdateQuote(qteId, aGS_Quotation );
+                var blRes = await _serQuote.UpdateQuote(qteId, aGS_Quotation);
+                GenericExceptionHandler.ErrorLogWrite($"blRes status : {blRes}"); 
                 if (blRes)
                 {
                     return Json(new { status = "SUCCESS" });
@@ -1154,18 +1246,21 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return Json(null);
         }
 
         [HttpPost]
-        public async Task<IActionResult> UpdateContractValue(string qutId, double contractValue,string remarks)
+        public async Task<IActionResult> UpdateContractValue(string qutId, double contractValue, string remarks)
         {
             try
             {
                 AGS_UploadContractValue request = new AGS_UploadContractValue();
-                request.DocumentId = qutId+"~"+remarks;
+                request.DocumentId = qutId + "~" + remarks;
                 request.ContractValue = contractValue;
 
                 var blRes = await _serQuote.UploadContractValue(request);
@@ -1179,9 +1274,14 @@ namespace DPGSalesClient.Controllers
                     return Json(new { status = "FAILED" });
                 }
             }
-            catch (TimeoutException tex) { }
+            catch (TimeoutException tex) {
+                GenericExceptionHandler.ErrorLogWrite(tex.ToString());
+            }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
             return Json(null);
 
@@ -1217,7 +1317,7 @@ namespace DPGSalesClient.Controllers
                         objConvertToOrder.BusinessSegment = quoteDetails.BusinessSegment + "#" + quoteDetails.BusinessSegmentID;
                         objConvertToOrder.ContractValue = quoteDetails.ContractValue;
                         objConvertToOrder.Division = quoteDetails.Division;
-                        
+
                         //objConvertToOrder.QuoteDocumentCreatedDate = quoteDetails.DocumentCreatedDate.HasValue ? quoteDetails.DocumentCreatedDate.Value.ToString("dd/MM/yyyy") : "";
 
                         objConvertToOrder.OrderProducts = quoteDetails.QuoteProducts.Select(x => new OrderProduct
@@ -1257,6 +1357,9 @@ namespace DPGSalesClient.Controllers
             }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View();
@@ -1265,6 +1368,7 @@ namespace DPGSalesClient.Controllers
         [HttpPost]
         public async Task<IActionResult> ConvertToOrder(QuoteConvertOrderModel objInput)
         {
+
             try
             {
                 var qteObj = await _serQuote.RetriveQuote(objInput.QuoteID);
@@ -1391,8 +1495,8 @@ namespace DPGSalesClient.Controllers
                 var fullError = ex.ToString();
                 var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name}  - {ex.Message} - {ex.InnerException} - {fullError}";
                 GenericExceptionHandler.ErrorLogWrite(logMessage);
-                TempData.SetObjectAsJson("PopupViewModel", SalesStaticMethods.CreatePopupModel("Quotation", ex.Message +" _ " + ex.InnerException));
-                
+                TempData.SetObjectAsJson("PopupViewModel", SalesStaticMethods.CreatePopupModel("Quotation", ex.Message + " _ " + ex.InnerException));
+
 
                 _logger.LogError(ex, ex?.InnerException?.InnerException?.Message);
             }
@@ -1573,6 +1677,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
             return View(objInput);
@@ -1603,6 +1710,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -1677,6 +1787,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -1719,6 +1832,9 @@ namespace DPGSalesClient.Controllers
             catch (TimeoutException tex) { }
             catch (Exception ex)
             {
+                var fullError = ex.ToString();
+                var logMessage = $"{DateTime.Now} - {System.Reflection.MethodBase.GetCurrentMethod().Name} - {ex.Message} - {ex.InnerException} - {fullError}";
+                GenericExceptionHandler.ErrorLogWrite(logMessage);
             }
 
 
@@ -1833,7 +1949,7 @@ namespace DPGSalesClient.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SubSegment(string strKey,bool isDirect)
+        public async Task<IActionResult> SubSegment(string strKey, bool isDirect)
         {
             try
             {

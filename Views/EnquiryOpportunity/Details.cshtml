@@ -177,21 +177,11 @@
 
                 @*<div class="col-md-3 details">
 
-            <label class="hdr">Document Created Date</label><br />
-            <label class="val">@String.Format("{0:dd/MM/yyyy}", Model.DocumentCreatedDate)</label>
+                        <label class="hdr">Document Created Date</label><br />
+                        <label class="val">@String.Format("{0:dd/MM/yyyy}", Model.DocumentCreatedDate)</label>
 
-        </div>*@
-                @*<div class="col-md-3 details">
+                    </div>*@
 
-            <label class="hdr">Architect</label><br />
-            <label class="val">@Model.Architect</label>
-
-        </div>
-
-        <div class="col-md-3 details">
-            <label class="hdr">Consultant </label><br />
-            <label class="val">@Model.Consultant</label>
-        </div>*@
                 <div class="col-md-3 details">
                     <label class="hdr">Total Value(In Lakhs) </label><br />
                     <label class="val">@Model.TotalValue</label>
@@ -209,68 +199,77 @@
                     <label class="val">@Model.Classification4</label>
                 </div>
             </div>
+            @if (Model.isDirect)
+            {
+                <div class="row p-t-15">
 
-            <div class="row p-t-15">
-                @*<div class="col-md-3 details">
+                    <div class="col-md-3 details">
 
-            <label class="hdr">Classification 1</label><br />
-            <label class="val">@Model.Classification1</label>
+                        <label class="hdr">Classification 1</label><br />
+                        <label class="val">@Model.Classification1</label>
 
-        </div>*@
+                    </div>
 
 
-                @*<div class="col-md-3 details ">
+                    <div class="col-md-3 details ">
 
-            <label class="hdr">Classification 3</label><br />
-            <label class="val">@Model.Classification3</label>
+                        <label class="hdr">Classification 3</label><br />
+                        <label class="val">@Model.Classification3</label>
 
-        </div>*@
+                    </div>
+                    <div class="col-md-3 details">
 
-                <div class="col-md-3 details">
+                        <label class="hdr">Architect</label><br />
+                        <label class="val">@Model.Architect</label>
 
-                    <label class="hdr">Source Type </label><br />
-                    <label class="val">@Model.SourceType</label>
+                    </div>
 
+                    <div class="col-md-3 details">
+                        <label class="hdr">Consultant </label><br />
+                        <label class="val">@Model.Consultant</label>
+                    </div>
                 </div>
+                }
 
-                <div class="col-md-3 details">
 
-                    <label class="hdr">Description</label><br />
-                    <label class="val">@Model.EnquiryDescription</label>
+        <div class="row p-t-15">
+            <div class="col-md-3 details">
 
-                </div>
-                <div class="col-md-3 details">
-                    <label class="hdr">Enquiry ID</label><br />
-                    <label class="val">@Model.EnquiryID</label>
-                </div>
+                <label class="hdr">Source Type </label><br />
+                <label class="val">@Model.SourceType</label>
 
-                <div class="col-md-3 details">
-                    <label class="hdr">SAP EnquiryID</label><br />
-                    <label class="val">@Model.SAPEnquiryID</label>
-                </div>
             </div>
-            @*<div class="row p-t-15">
 
+            <div class="col-md-3 details">
+
+                <label class="hdr">Description</label><br />
+                <label class="val">@Model.EnquiryDescription</label>
+
+            </div>
+            <div class="col-md-3 details">
+                <label class="hdr">Enquiry ID</label><br />
+                <label class="val">@Model.EnquiryID</label>
+            </div>
+
+
+            @if (Model.isDirect)
+            {
                 <div class="col-md-3 details">
 
                     <label class="hdr">Lead ID</label><br />
-                    <label class="val">
-                        @if (Model.isDirect)
-                        {
-                            @Model.LeadID
-                        }
-                        else
-                        {
-                            <input type="hidden" asp-for="@Model.LeadID" />
-                        }
-
-                    </label>
-
+                    <label class="val">@Model.LeadID </label>
                 </div>
+            }
+            else
+            {
+                <input type="hidden" asp-for="@Model.LeadID" />
+            }
+            <div class="col-md-3 details">
+                <label class="hdr">SAP EnquiryID</label><br />
+                <label class="val">@Model.SAPEnquiryID</label>
+            </div>
+        </div>
 
-                
-
-            </div>*@
 
         </div>
     </div>
@@ -414,8 +413,8 @@
     <div class="modal fade" id="statusRemarksModal" tabindex="-1" role="dialog" aria-labelledby="statusRemarksModalLabel1" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="remarksModalLabel">Remarks</h5>
+                <div class="modal-header" style="background-color:#1366a8">
+                    <h5 class="modal-title" id="remarksModalLabel" style="font-weight: bold;width: 80%;float: left;color:white">Remarks</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -487,7 +486,7 @@
             else {
                 switch (btnName.toUpperCase()) {
                     case 'CANCEL':
-                        $('#confirmModalLabel').html('CANCEL');
+                        $('#confirmModalLabel').html('CANCELLED');
                         $('#lblMsg').html('Are you sure you want to Cancel?');
                         break;
                     case 'DEFERRED':

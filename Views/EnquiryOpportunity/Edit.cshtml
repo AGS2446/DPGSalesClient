@@ -96,13 +96,13 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>City<span class="text-red">*</span></label>
-                                        <input type="text" class="form-control" asp-for="@Model.City" >
+                                        <input type="text" class="form-control" asp-for="@Model.City">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>State<span class="text-red">*</span></label>
-                                        <input type="text" class="form-control" asp-for="@Model.State" >
+                                        <input type="text" class="form-control" asp-for="@Model.State">
                                     </div>
                                 </div>
                             </div>
@@ -110,13 +110,13 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Phone Number<span class="text-red">*</span></label>
-                                        <input type="text" class="form-control" asp-for="@Model.MobileNumber" >
+                                        <input type="text" class="form-control" asp-for="@Model.MobileNumber">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Pin Code<span class="text-red">*</span></label>
-                                        <input type="text" class="form-control" asp-for="@Model.Pincode" >
+                                        <input type="text" class="form-control" asp-for="@Model.Pincode">
                                     </div>
                                 </div>
                             </div>
@@ -124,13 +124,13 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Contact Person<span class="text-red">*</span></label>
-                                        <input type="text" class="form-control" asp-for="@Model.ContactPerson" >
+                                        <input type="text" class="form-control" asp-for="@Model.ContactPerson">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Customer Address<span class="text-red">*</span></label>
-                                        <input type="text" class="form-control" asp-for="@Model.CustomerAddress" >
+                                        <input type="text" class="form-control" asp-for="@Model.CustomerAddress">
                                     </div>
                                 </div>
                             </div>
@@ -208,15 +208,15 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Contract Value <small>In Lakhs</small><span class="text-red">*</span></label>                                       
+                                        <label>Contract Value <small>In Lakhs</small><span class="text-red">*</span></label>
                                         <div class="input-group input-group-sm">
                                             <input type="text" class="form-control" asp-for="@Model.ContractValue_IN_LAKHS" readonly>
                                             <span class="input-group-btn">
-                                                <a  id="btnContractValue" class="btn btn-warning btn-flat"><i class="fa fa-edit"></i></a>
+                                                <a id="btnContractValue" class="btn btn-warning btn-flat"><i class="fa fa-edit"></i></a>
                                             </span>
                                         </div>
                                     </div>
-                                </div>                              
+                                </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Business Segment<span class="text-red">*</span></label>
@@ -226,27 +226,27 @@
                             </div>
                             <div class="row">
                                 @*<div class="col-md-6">
-            <div class="form-group">
-                <label>Enquiry Validity Date<span class="text-red">*</span></label>
-                <div class="input-group date">
-                    <div class="input-group-addon">
-                        <i class="fa fa-calendar"></i>
-                    </div>
-                    <input type="text" class="form-control pull-right" asp-for="@Model.EnquiryValidityDate">
-                </div>
-            </div>
-        </div>*@
-                                @*<div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Document Created Date<span class="text-red">*</span></label>
-                                        <div class="input-group date">
-                                            <div class="input-group-addon">
-                                                <i class="fa fa-calendar"></i>
+                                        <div class="form-group">
+                                            <label>Enquiry Validity Date<span class="text-red">*</span></label>
+                                            <div class="input-group date">
+                                                <div class="input-group-addon">
+                                                    <i class="fa fa-calendar"></i>
+                                                </div>
+                                                <input type="text" class="form-control pull-right" asp-for="@Model.EnquiryValidityDate">
                                             </div>
-                                            <input type="text" class="form-control pull-right" asp-for="@Model.DocumentCreatedDate">
                                         </div>
-                                    </div>
-                                </div>*@
+                                    </div>*@
+                                @*<div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Document Created Date<span class="text-red">*</span></label>
+                                            <div class="input-group date">
+                                                <div class="input-group-addon">
+                                                    <i class="fa fa-calendar"></i>
+                                                </div>
+                                                <input type="text" class="form-control pull-right" asp-for="@Model.DocumentCreatedDate">
+                                            </div>
+                                        </div>
+                                    </div>*@
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
@@ -269,26 +269,31 @@
                             </div>
 
                             <div class="row">
-                                @*<div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Classification 1<span class="text-red">*</span></label>
-                                        <select class="form-control select2" style="width: 100%;" asp-for="@Model.Classification1" asp-items="@(new SelectList(Model?.Classification1List,"Value","Text"))"></select>
+                                @if (!Model.isDirect)
+                                {
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Classification 1<span class="text-red">*</span></label>
+                                            <select class="form-control select2" style="width: 100%;" asp-for="@Model.Classification1" asp-items="@(new SelectList(Model?.Classification1List,"Value","Text"))"></select>
+                                        </div>
                                     </div>
-                                </div>*@
+                                }
+
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Classification 2</label>
                                         <select class="form-control select2" style="width: 100%;" asp-for="@Model.Classification2" asp-items="@(new SelectList(Model?.Classification2List,"Value","Text"))"></select>
                                     </div>
                                 </div>
-                            @*</div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Classification 3<span class="text-red">*</span></label>
-                                        <select class="form-control select2" style="width: 100%;" asp-for="@Model.Classification3" asp-items="@(new SelectList(Model?.Classification3List,"Value","Text"))"></select>
+                                @if (!Model.isDirect)
+                                {
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Classification 3<span class="text-red">*</span></label>
+                                            <select class="form-control select2" style="width: 100%;" asp-for="@Model.Classification3" asp-items="@(new SelectList(Model?.Classification3List, "Value", "Text"))"></select>
+                                        </div>
                                     </div>
-                                </div>*@
+                                }
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Classification 4<span class="text-red">*</span></label>
@@ -312,21 +317,24 @@
                                     </div>
                                 </div>
                             </div>
+                            @if (!Model.isDirect)
+                            {
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Architect</label>
+                                            <input type="text" class="form-control" asp-for="@Model.Architect">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Consultant</label>
+                                            <input type="text" class="form-control" asp-for="@Model.Consultant">
+                                        </div>
+                                    </div>
+                                </div>
+                            }
 
-                            @*<div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Architect</label>
-                                        <input type="text" class="form-control" asp-for="@Model.Architect">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Consultant</label>
-                                        <input type="text" class="form-control" asp-for="@Model.Consultant">
-                                    </div>
-                                </div>
-                            </div>*@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -401,10 +409,10 @@
                 <div class="modal-body">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Contract Value <small>In Lakhs</small><span class="text-red">*</span></label>                            
-                                <input type="text" class="form-control" id="txtContractValue" >                            
+                            <label>Contract Value <small>In Lakhs</small><span class="text-red">*</span></label>
+                            <input type="text" class="form-control" id="txtContractValue">
                         </div>
-                    </div>                      
+                    </div>
                 </div>
                 <div class="modal-footer" style="text-align:center">
                     <button type="button" id="btnContractValueSave" style="width:80px" class="btn btn-primary">Save</button>

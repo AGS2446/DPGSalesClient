@@ -18,17 +18,41 @@ $('#btnAdd').click(function () {
 });
 
 function CheckFileExtension(filename) {
-    debugger;
-    var blRes = false;
-    var lsExt = ['PDF', 'XLSX', 'TXT', 'PPT', 'PNG', 'JPG', 'JPEG', 'DOCX', 'DOC','XLX','XLS'];
-    var ext = filename.split('.')[filename.split('.').length - 1];
-
-
-    if (lsExt.indexOf(ext.toUpperCase()) > -1) {
-        blRes = true;
+    if (!filename || typeof filename !== "string") {
+        return false;
     }
 
-    return blRes;
+    const blockedExtensions = [
+        "ASPX", "ASHX", "PHP", "JSP",
+        "EXE", "DLL", "BAT", "CMD", "JS"
+    ];
+
+    const parts = filename.toUpperCase().split(".");
+
+    if (parts.some(p => blockedExtensions.includes(p))) {
+        return false;
+    }
+
+    // Allowed extensions
+    const allowedExtensions = [
+        "PDF", "XLSX", "TXT", "PPT", "PNG",
+        "JPG", "JPEG", "DOCX", "DOC",
+        "XLS", "ZIP"
+    ];
+
+    // Trim whitespace
+    filename = filename.trim();
+
+    // Reject filenames without an extension
+    const lastDotIndex = filename.lastIndexOf(".");
+    if (lastDotIndex <= 0 || lastDotIndex === filename.length - 1) {
+        return false;
+    }
+
+    // Extract extension
+    const ext = filename.substring(lastDotIndex + 1).toUpperCase();
+
+    return allowedExtensions.includes(ext);
 }
 
 function handleFileSelect() {
@@ -50,7 +74,7 @@ function handleFileSelect() {
     else if (!input.files[0]) {
         AlertPopup("Please select a file before clicking 'Add'");
     } else if ((input.files[0].size / 1024 / 1024) > 10) {
-        AlertPopup("File size should be below 3 MB");
+        AlertPopup("File size should be below 10 MB");
     }
     else {
         debugger;
