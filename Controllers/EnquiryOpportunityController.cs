@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -91,8 +91,19 @@ namespace DPGSalesClient.Controllers
                     {
 
 
-                        objData.EnquiryList = lsEnquiry
-                            .Where(y => ExcludedDivisionIds.Contains(y.Division)) // isDirect will be false
+                        var lsLocdetails = await _serLocation.RetreiveLocationDetails();
+
+                        bool hasExcludedDivision = lsLocdetails?.Divisions != null 
+                            && ExcludedDivisionIds != null 
+                            && lsLocdetails.Divisions.Any(x => ExcludedDivisionIds.Contains(x.ID));
+
+                        IEnumerable<AGS_Opportunity> filteredEnquiries = lsEnquiry;
+                        if (hasExcludedDivision)
+                        {
+                            filteredEnquiries = lsEnquiry.Where(y => ExcludedDivisionIds.Contains(y.Division));
+                        }
+
+                        objData.EnquiryList = filteredEnquiries
                             .Select(y => new EnquiryViewModel.EnquiryViewItemModel
                             {
                                 EnquiryID = y.CRMOpportunityID,
@@ -107,14 +118,13 @@ namespace DPGSalesClient.Controllers
                                 Probablity = y.Probability,
                                 ContractValue = y.ContractValue,
                                 SAPEnquiryID = y.SAPOpportunityID,
-                                isDirect = false
+                                isDirect = ExcludedDivisionIds != null ? !ExcludedDivisionIds.Contains(y.Division) : false
                             })
                             .ToList();
 
-                        var lsLocdetails = await _serLocation.RetreiveLocationDetails();
-
-
-                        objData.Addcount = lsLocdetails.Divisions.Count(x => ExcludedDivisionIds.Contains(x.ID));
+                        objData.Addcount = lsLocdetails?.Divisions != null && ExcludedDivisionIds != null
+                            ? lsLocdetails.Divisions.Count(x => ExcludedDivisionIds.Contains(x.ID))
+                            : 0;
                         return View("Index", objData);
                     }
                 }
