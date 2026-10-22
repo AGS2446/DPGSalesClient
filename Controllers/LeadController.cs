@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -95,22 +95,21 @@ namespace DPGSalesClient.Controllers
                     if (lsLeads != null)
                     {
                         objData.LeadList = lsLeads
-     .Where(y => !ids.Contains(y.Division))          // ❌ exclude these IDs
-    .Select(y => new LeadViewModel.LeadViewItemModel
-    {
-        LeadID = y.CRMLeadID,
-        BusineeSegment = y.BusinessSegment,
-        CustomerName = y.AccountName,
-        ProjectName = y.ProjectName,
-        Status = y.Status,
-        CreatedOn = y.CreatedOn,
-        Division = y.DivisionName,
-        Branch = y.BranchName,
-        Probablity = y.Probability,
-        ContractValue = y.ContractValue
-    })
-    .OrderByDescending(z => z.LeadID)
-    .ToList();
+                            .Select(y => new LeadViewModel.LeadViewItemModel
+                            {
+                                LeadID = y.CRMLeadID,
+                                BusineeSegment = y.BusinessSegment,
+                                CustomerName = y.AccountName,
+                                ProjectName = y.ProjectName,
+                                Status = y.Status,
+                                CreatedOn = y.CreatedOn,
+                                Division = y.DivisionName,
+                                Branch = y.BranchName,
+                                Probablity = y.Probability,
+                                ContractValue = y.ContractValue
+                            })
+                            .OrderByDescending(z => z.LeadID)
+                            .ToList();
                         return View(objData);
                     }
                 }
