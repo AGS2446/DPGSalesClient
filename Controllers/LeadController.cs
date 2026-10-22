@@ -34,13 +34,6 @@ namespace DPGSalesClient.Controllers
 
         private readonly ILogger _logger;
         private readonly IHostingEnvironment _hostingEnvironment;
-        private static readonly HashSet<string> ExcludedDivisionIds = new HashSet<string>
-{
-    "CLNT000002",
-    "CLNT000007",
-    "CLNT000008",
-    "CLNT000009"
-};
         #endregion
 
         #region Constructure
@@ -82,16 +75,7 @@ namespace DPGSalesClient.Controllers
                     HttpContext.Session.SetString("UserRoleId", logInfo.RoleInfo[0].RoleID);
                     ViewBag.RoleId = logInfo.RoleInfo[0].RoleID;
                     var lsLeads = await _serLead.GetLeadsAsync();
-                    var lsLocdetails = await _serLocation.RetreiveLocationDetails();
-                    var ids = new List<string>
-                                {
-                                    "CLNT000002",
-                                    "CLNT000007",
-                                    "CLNT000008",
-                                    "CLNT000009"
-                                };
-
-                    objData.Addcount = lsLocdetails.Divisions.Count(x => ids.Contains(x.ID));
+                    objData.Addcount = 0;
                     if (lsLeads != null)
                     {
                         objData.LeadList = lsLeads
@@ -204,7 +188,7 @@ namespace DPGSalesClient.Controllers
                         //Divisions
                         if (lsLocdetails.Divisions.Count > 0)
                         {
-                            lsobjList = lsLocdetails.Divisions.Where(y => !ExcludedDivisionIds.Contains(y.ID)).Select(x => new SelectListItemObject { Text = x.Name, Value = x.Name + "#" + x.ID }).ToList();
+                            lsobjList = lsLocdetails.Divisions.Select(x => new SelectListItemObject { Text = x.Name, Value = x.Name + "#" + x.ID }).ToList();
                             if (lsobjList.Count > 1)
                                 lsobjList.Insert(0, new SelectListItemObject { Text = "SELECT", Value = "" });
 
